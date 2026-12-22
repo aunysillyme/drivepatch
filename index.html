@@ -689,10 +689,7 @@ function openPet(name){
 }
 function vPet(){
   var p=PETNOW; if(!p) return vPets();
-  var slots=p.walks.map(function(w){
-    var taken=BOOKED[p.n+"|"+w];
-    return '<button class="chip'+(taken?" on":"")+'" '+(taken?"disabled":"")+
-      ' onclick="bookWalk(\''+esc(p.n)+'\',\''+w+'\')">'+w+(taken?" \u00b7 yours":"")+'</button>';}).join("");
+  var slots=walkSlots(p);
   return '<button class="btn ghost" onclick="go(\'pets\')" style="margin-bottom:18px">&larr; Back to the shelter</button>'+
   '<div class="petpage">'+
     '<div class="petshot">'+petFace(p,p.n.length)+'</div>'+
@@ -813,11 +810,19 @@ function petCard(p,i,mode){
     '<span class="cta" style="margin-top:11px">Meet '+esc(p.n)+'</span>'+
     '</span></button>';
 }
+function walkSlots(p){
+  return p.walks.map(function(w){
+    var taken=BOOKED[p.n+"|"+w], action=taken?"returnWalk":"bookWalk";
+    return '<button class="chip'+(taken?" on":"")+'" onclick="'+action+
+      '(\''+esc(p.n)+'\',\''+w+'\')">'+w+(taken?" &middot; Hand back":"")+'</button>';
+  }).join("");
+}
+function returnWalk(name,when){
+  delete BOOKED[name+"|"+when];
+  render();
+}
 function walkCard(p){
-  var slots=p.walks.map(function(w){
-    var key=p.n+"|"+w, taken=BOOKED[key];
-    return '<button class="chip'+(taken?" on":"")+'" '+(taken?"disabled":"")+
-      ' onclick="bookWalk(\''+esc(p.n)+'\',\''+w+'\')">'+w+(taken?" &middot; yours":"")+'</button>';}).join("");
+  var slots=walkSlots(p);
   return '<div class="card" style="padding:0;overflow:hidden">'+
     '<div class="walkcard">'+
       '<button class="walkthumb" onclick="openPet(\''+esc(p.n)+'\')" aria-label="'+esc(p.n)+'">'+petFace(p,p.n.length)+'</button>'+
@@ -830,8 +835,10 @@ function walkCard(p){
       '</div></div></div>';
 }
 function bookWalk(name,when){
-  BOOKED[name+"|"+when]=1; render();
+  var key=name+"|"+when, booking={};
+  BOOKED[key]=booking; render();
   setTimeout(function(){
+    if(BOOKED[key]!==booking)return;
     var d=$("dlg");
     $("dneed").innerHTML="You're walking "+esc(name)+".";
     $("dsub").innerHTML=esc(when)+". They get an hour out, and somebody to be pleased to see.";
