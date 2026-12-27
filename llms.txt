@@ -1,0 +1,11 @@
+# DrivePatch
+
+> Community drive and mutual-aid coordination web app: household quilt tracker, volunteer shifts, drop-offs, and sponsored work in one HTML file.
+
+Live app: https://aunysillyme.github.io/drivepatch/
+
+## Overview
+
+- [README](https://github.com/aunysillyme/drivepatch/blob/main/README.md): Overview, features, local usage, Camp AI origin, and common questions.
+- [Frontend source](https://github.com/aunysillyme/drivepatch/blob/main/index.html): Single-file HTML, CSS, and vanilla JavaScript app.
+- [More projects by Auny](https://aunysillyme.dev): Open-source AI tools and web apps by AunySillyMe.
